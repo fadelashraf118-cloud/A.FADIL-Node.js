@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+    <meta charset=”UTF-8”>
+    <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+    <title>Email Reminder System – Login</title>
+    <link href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css rel=”stylesheet”>
+    <style>
+{
+            Margin: 0;
+            Padding: 0;
+            Box-sizing: border-box;
+        }
+
+        Body {
+            Font-family: ‘Segoe UI’, Tahoma, Geneva, Verdana, sans-serif;
+            Background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            Min-height: 100vh;
+            Display: flex;
+            Align-items: center;
+            Justify-content: center;
+            Padding: 20px;
+            Position: relative;
+            Overflow: hidden;
+        }
+
+        Body::before {
+            Content: ‘’;
+            Position: absolute;
+            Width: 500px;
+            Height: 500px;
+            Background: rgba(255, 255, 255, 0.1);
+            Border-radius: 50%;
+            Top: -250px;
+            Right: -250px;
+            Animation: float 6s ease-in-out infinite;
+        }
+
+        Body::after {
+            Content: ‘’;
+            Position: absolute;
+            Width: 400px;
+            Height: 400px;
+            Background: rgba(255, 255, 255, 0.1);
+            Border-radius: 50%;
+            Bottom: -200px;
+            Left: -200px;
+            Animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .login-container {
+            Background: rgba(255, 255, 255, 0.95);
+            Backdrop-filter: blur(10px);
+            Border-radius: 20px;
+            Box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            Overflow: hidden;
+            Max-width: 1000px;
+            Width: 100%;
+            Display: flex;
+            Position: relative;
+            z-index: 1;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            From {
+                Opacity: 0;
+                Transform: translateY(30px);
+            }
+            To {
+                Opacity: 1;
+                Transform: translateY(0);
+            }
+        }
+
+        .login-left {
+            Flex: 1;
+            Background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            Padding: 60px 40px;
+            Color: white;
+            Display: flex;
+            Flex-direction: column;
+            Justify-content: center;
+            Position: relative;
+            Overflow: hidden;
+        }
+
+        .login-left::before {
+            Content: ‘’;
+            Position: absolute;
+            Width: 200px;
+            Height: 200px;
+            Background: rgba(255, 255, 255, 0.1);
+            Border-radius: 50%;
+            Top: -100px;
+            Right: -100px;
+        }
+
+        .brand {
+            Margin-bottom: 40px;
+            Position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            Width: 70px;
+            Height: 70px;
+            Background: rgba(255, 255, 255, 0.2);
+            Border-radius: 15px;
+            Display: flex;
+            Align-items: center;
+            Justify-content: center;
+            Font-size: 35px;
+            Margin-bottom: 20px;
+            Animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .brand h1 {
+            Font-size: 32px;
+            Font-weight: 700;
+            Margin-bottom: 10px;
+        }
+
+        .brand p {
+            Font-size: 16px;
+            Opacity: 0.9;
+            Line-height: 1.6;
+        }
+
+        .features {
+            Margin-top: 40px;
+            Position: relative;
+            z-index: 1;
+        }
+
+        .feature-item {
+            Display: flex;
+            Align-items: center;
+            Margin-bottom: 20px;
+            Animation: fadeInLeft 0.6s ease-out forwards;
+            Opacity: 0;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 0.2s; }
+        .feature-item:nth-child(2) { animation-delay: 0.4s; }
+        .feature-item:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInLeft {
+            From {
+                Opacity: 0;
+                Transform: translateX(-20px);
+            }
+            To {
+                Opacity: 1;
+                Transform: translateX(0);
+            }
+        }
+
+        .feature-icon {
+            Width: 45px;
+            Height: 45px;
+            Background: rgba(255, 255, 255, 0.2);
+            Border-radius: 10px;
+            Display: flex;
+            Align-items: center;
+            Justify-content: center;
+            Margin-right: 15px;
+            Font-size: 20px;
+        }
+
+        .feature-text h3 {
+            Font-size: 16px;
+            Margin-bottom: 5px;
+        }
+
+        .feature-text p {
+            Font-size: 13px;
+            Opacity: 0.8;
+        }
+
+        .login-right {
+            Flex: 1;
+            Padding: 60px 50px;
+            Display: flex;
+            Flex-direction: column;
+            Justify-content: center;
+        }
+
+        .login-header {
+            Margin-bottom: 40px;
+        }
+
+        .login-header h2 {
+            Font-size: 28px;
+            Color: #333;
+            Margin-bottom: 10px;
+        }
+
+        .login-header p {
+            Color: #666;
+            Font-size: 14px;
+        }
+
+        .form-group {
+            Margin-bottom: 25px;
+        }
+
+        .form-group label {
+            Display: block;
+            Margin-bottom: 8px;
+            Color: #555;
+            Font-weight: 500;
+            Font-size: 14px;
+        }
+
+        .input-wrapper {
+            Position: relative;
+        }
+
+        .input-icon {
+            Position: absolute;
+            Left: 15px;
+            Top: 50%;
+            Transform: translateY(-50%);
+            Color: #999;
+            Font-size: 18px;
+        }
+
+        .form-control {
+            Width: 100%;
+            Padding: 14px 15px 14px 45px;
+            Border: 2px solid #e0e0e0;
+            Border-radius: 10px;
+            Font-size: 15px;
+            Transition: all 0.3s ease;
+            Background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            Outline: none;
+            Border-color: #2a5298;
+            Background: white;
+            Box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.1);
+        }
+
+        .form-options {
+            Display: flex;
+            Justify-content: space-between;
+            Align-items: center;
+            Margin-bottom: 25px;
+        }
+
+        .remember-me {
+            Display: flex;
+            Align-items: center;
+            Cursor: pointer;
+        }
+
+        .remember-me input[type=”checkbox”] {
+            Width: 18px;
+            Height: 18px;
+            Margin-right: 8px;
+            Cursor: pointer;
+            Accent-color: #2a5298;
+        }
+
+        .remember-me label {
+            Font-size: 14px;
+            Color: #666;
+            Cursor: pointer;
+            Margin: 0;
+        }
+
+        .forgot-password {
+            Color: #667eea;
+            Text-decoration: none;
+            Font-size: 14px;
+            Font-weight: 500;
+            Transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            Color: #764ba2;
+        }
+
+        .btn-login {
+            Width: 100%;
+            Padding: 15px;
+            Background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            Color: white;
+            Border: none;
+            Border-radius: 10px;
+            Font-size: 16px;
+            Font-weight: 600;
+            Cursor: pointer;
+            Transition: all 0.3s ease;
+            Box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-login:hover {
+            Transform: translateY(-2px);
+            Box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-login:active {
+            Transform: translateY(0);
+        }
+
+        .divider {
+            Text-align: center;
+            Margin: 25px 0;
+            Position: relative;
+        }
+
+        .divider::before {
+            Content: ‘’;
+            Position: absolute;
+            Left: 0;
+            Top: 50%;
+            Width: 100%;
+            Height: 1px;
+            Background: #e0e0e0;
+        }
+
+        .divider span {
+            Background: white;
+            Padding: 0 15px;
+            Color: #999;
+            Font-size: 14px;
+            Position: relative;
+            z-index: 1;
+        }
+
+        .social-login {
+            Display: flex;
+            Gap: 15px;
+            Margin-bottom: 25px;
+        }
+
+        .social-btn {
+            Flex: 1;
+            Padding: 12px;
+            Border: 2px solid #e0e0e0;
+            Border-radius: 10px;
+            Background: white;
+            Cursor: pointer;
+            Transition: all 0.3s ease;
+            Display: flex;
+            Align-items: center;
+            Justify-content: center;
+            Gap: 8px;
+            Font-size: 14px;
+            Font-weight: 500;
+        }
+
+        .social-btn:hover {
+            Border-color: #667eea;
+            Background: #f8f9fa;
+            Transform: translateY(-2px);
+        }
+
+        .social-btn I {
+            Font-size: 18px;
+        }
+
+        .google { color: #DB4437; }
+        .microsoft { color: #00A4EF; }
+
+        .signup-link {
+            Text-align: center;
+            Color: #666;
+            Font-size: 14px;
+        }
+
+        .signup-link a {
+            Color: #667eea;
+            Text-decoration: none;
+            Font-weight: 600;
+            Transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            Color: #764ba2;
+        }
+
+        .error-message {
+            Background: #fee;
+            Color: #c33;
+            Padding: 12px;
+            Border-radius: 8px;
+            Font-size: 14px;
+            Margin-bottom: 20px;
+            Display: none;
+            Border-left: 4px solid #c33;
+        }
+
+        .success-message {
+            Background: #efe;
+            Color: #3c3;
+            Padding: 12px;
+            Border-radius: 8px;
+            Font-size: 14px;
+            Margin-bottom: 20px;
+            Display: none;
+            Border-left: 4px solid #3c3;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                Flex-direction: column;
+            }
+
+            .login-left {
+                Padding: 40px 30px;
+            }
+
+            .login-right {
+                Padding: 40px 30px;
+            }
+
+            .brand h1 {
+                Font-size: 24px;
+            }
+
+            .login-header h2 {
+                Font-size: 22px;
+            }
+
+            .social-login {
+                Flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class=”login-container”>
+        <div class=”login-left”>
+            <div class=”brand”>
+                <div class=”brand-icon”>
+                    <I class=”fas fa-envelope”></i>
+                </div>
+                <h1>Email Reminder System</h1>
+                <p>Never miss an important email again. Schedule, manage, and automate your email reminders with ease.</p>
+            </div>
+
+            <div class=”features”>
+                <div class=”feature-item”>
+                    <div class=”feature-icon”>
+                        <I class=”fas fa-clock”></i>
+                    </div>
+                    <div class=”feature-text”>
+                        <h3>Smart Scheduling</h3>
+                        <p>Set reminders for any date and time</p>
+                    </div>
+                </div>
+
+                <div class=”feature-item”>
+                    <div class=”feature-icon”>
+                        <I class=”fas fa-bell”></i>
+                    </div>
+                    <div class=”feature-text”>
+                        <h3>Instant Notifications</h3>
+                        <p>Get notified exactly when you need to</p>
+                    </div>
+                </div>
+
+                <div class=”feature-item”>
+                    <div class=”feature-icon”>
+                        <I class=”fas fa-shield-alt”></i>
+                    </div>
+                    <div class=”feature-text”>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is encrypted and protected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class=”login-right”>
+            <div class=”login-header”>
+                <h2>Welcome Back!</h2>
+                <p>Please login to your account to continue</p>
+            </div>
+
+            <div class=”error-message” id=”errorMessage”>
+                <I class=”fas fa-exclamation-circle”></i> Invalid credentials. Please try again.
+            </div>
+
+            <div class=”success-message” id=”successMessage”>
+                <I class=”fas fa-check-circle”></i> Login successful! Redirecting…
+            </div>
+
+            <form id=”loginForm”>
+                <div class=”form-group”>
+                    <label for=”email”>Email Address</label>
+                    <div class=”input-wrapper”>
+                        <I class=”fas fa-envelope input-icon”></i>
+                        <input 
+                            Type=”email” 
+                            Id=”email” 
+                            Class=”form-control” 
+                            Placeholder=”Enter your email”
+                            Required
+                        >
+                    </div>
+                </div>
+
+                <div class=”form-group”>
+                    <label for=”password”>Password</label>
+                    <div class=”input-wrapper”>
+                        <I class=”fas fa-lock input-icon”></i>
+                        <input 
+                            Type=”password” 
+                            Id=”password” 
+                            Class=”form-control” 
+                            Placeholder=”Enter your password”
+                            Required
+                        >
+                    </div>
+                </div>
+
+                <div class=”form-options”>
+                    <div class=”remember-me”>
+                        <input type=”checkbox” id=”remember”>
+                        <label for=”remember”>Remember me</label>
+                    </div>
+                    <a href=”#” class=”forgot-password”>Forgot Password?</a>
+                </div>
+
+                <button type=”submit” class=”btn-login”>
+                    <I class=”fas fa-sign-in-alt”></i> Login to Dashboard
+                </button>
+            </form>
+
+            <div class=”divider”>
+                <span>Or continue with</span>
+            </div>
+
+            <div class=”social-login”>
+                <button class=”social-btn”>
+                    <I class=”fab fa-google google”></i>
+                    <span>Google</span>
+                </button>
+                <button class=”social-btn”>
+                    <I class=”fab fa-microsoft microsoft”></i>
+                    <span>Microsoft</span>
+                </button>
+            </div>
+
+            <div class=”signup-link”>
+                Don’t have an account? <a href=”#”>Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        Const loginForm = document.getElementById(‘loginForm’);
+        Const errorMessage = document.getElementById(‘errorMessage’);
+        Const successMessage = document.getElementById(‘successMessage’);
+
+        loginForm.addEventListener(‘submit’, async € => {
+            e.preventDefault();
+            
+            const email = document.getElementById(‘email’).value;
+            const password = document.getElementById(‘password’).value;
+            const remember = document.getElementById(‘remember’).checked;
+
+            // Hide previous messages
+            errorMessage.style.display = ‘none’;
+            successMessage.style.display = ‘none’;
+
+            try {
+                // Make API call to your backend
+                Const response = await fetch(‘/api/auth/login’, {
+                    Method: ‘POST’,
+                    Headers: {
+                        ‘Content-Type’: ‘application/json’,
+                    },
+                    Body: JSON.stringify({
+                        Email: email,
+                        Password: password,
+                        Remember: remember
+                    })
+                });
+
+                Const data = await response.json();
+
+                If (response.ok) {
+                    // Success
+                    successMessage.style.display = ‘block’;
+                    
+                    // Store token in memory (not localStorage as per requirements)
+                    Window.authToken = data.token;
+                    
+                    // Redirect to dashboard after 1 second
+                    setTimeout(() => {
+                        window.location.href = ‘/dashboard’;
+                    }, 1000);
+                } else {
+                    // Error
+                    errorMessage.textContent = data.message || ‘Login failed. Please try again.’;
+                    errorMessage.style.display = ‘block’;
+                }
+            } catch (error) {
+                errorMessage.textContent = ‘Network error. Please check your connection.’;
+                errorMessage.style.display = ‘block’;
+                console.error(‘Login error:’, error);
+            }
+        });
+
+        // Add input validation
+        Const emailInput = document.getElementById(‘email’);
+        Const passwordInput = document.getElementById(‘password’);
+
+        emailInput.addEventListener(‘blur’, () => {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value)) {
+                emailInput.style.borderColor = ‘#c33’;
+            } else {
+                emailInput.style.borderColor = ‘#e0e0e0’;
+            }
+        });
+
+        passwordInput.addEventListener(‘input’, () => {
+            if (passwordInput.value.length < 6) {
+                passwordInput.style.borderColor = ‘#c33’;
+            } else {
+                passwordInput.style.borderColor = ‘#e0e0e0’;
+            }
+        });
+    </script>
+</body>
+</html>
